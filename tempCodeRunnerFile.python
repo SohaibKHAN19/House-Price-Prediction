@@ -1,0 +1,11 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+df=pd.read_csv(r"C:\Users\admin\Documents\python\car dataset\car_price_prediction.csv")
+df.drop_duplicates()
+df.replace('-', np.nan, inplace=True)
+df.fillna(df.median(numeric_only=True), inplace=True)
+df = pd.get_dummies(df, drop_first=True)
+df.fillna(df.median(numeric_only=True), inplace=True)
+df.head(5)
